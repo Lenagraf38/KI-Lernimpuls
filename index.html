@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KI-Impulsrad Casino Slotmaschine</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow-x: auto;
+        }
+        
+        .casino-container {
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255,215,0,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,107,107,0.1) 0%, transparent 50%),
+                linear-gradient(145deg, #1a1a1a, #2d2d2d, #1a1a1a);
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.8),
+                inset 0 1px 0 rgba(255,255,255,0.1),
+                inset 0 -1px 0 rgba(0,0,0,0.5),
+                0 0 100px rgba(255,215,0,0.1);
+            border: 4px solid;
+            border-image: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700) 1;
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+        }
+        
+        .casino-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            border-radius: 25px;
+            z-index: -1;
+            animation: border-glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes border-glow {
+            0% { box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+            100% { box-shadow: 0 0 40px rgba(255,215,0,0.8); }
+        }
+        
+        .casino-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffd700;
+            text-shadow: 0 0 20px #ffd700;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .casino-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #ff6b6b;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #ffd700; }
+            to { text-shadow: 0 0 30px #ffd700, 0 0 40px #ffd700; }
+        }
+        
+        .slot-machine {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .slot-reel {
+            flex: 1;
+            min-width: 280px;
+            background: 
+                radial-gradient(ellipse at center top, #4a4a4a 0%, #2a2a2a 50%, #1a1a1a 100%),
+                linear-gradient(145deg, #333, #1a1a1a);
+            border-radius: 20px;
+            padding: 25px;
+            border: 3px solid;
+            border-image: linear-gradient(145deg, #ffd700, #ffed4e, #ffd700) 1;
+            box-shadow: 
+                0 15px 30px rgba(0,0,0,0.7),
+                inset 0 2px 4px rgba(255,255,255,0.1),
+                inset 0 -2px 4px rgba(0,0,0,0.5),
+                0 0 20px rgba(255,215,0,0.2);
+            position: relative;
+        }
+        
+        .slot-reel::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            height: 8px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+        
+        .reel-title {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .reel-window {
+            height: 200px;
+            background: 
+                radial-gradient(ellipse at center, #1a1a1a 0%, #000 70%),
+                linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 10%, transparent 90%, rgba(0,0,0,0.3) 100%);
+            border-radius: 15px;
+            border: 4px solid;
+            border-image: linear-gradient(145deg, #666, #333, #666) 1;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 
+                inset 0 0 30px rgba(0,0,0,0.9),
+                inset 0 4px 8px rgba(0,0,0,0.8),
+                inset 0 -4px 8px rgba(255,255,255,0.05),
+                0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .reel-window::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, 
+                    rgba(255,255,255,0.1) 0%, 
+                    transparent 20%, 
+                    transparent 80%, 
+                    rgba(255,255,255,0.1) 100%),
+                linear-gradient(180deg, 
+                    rgba(255,255,255,0.05) 0%, 
+                    transparent 50%, 
+                    rgba(0,0,0,0.2) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .reel-items {
+            position: absolute;
+            width: 100%;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .reel-item {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+            border-bottom: 2px solid #333;
+            line-height: 1.3;
+        }
+        
+        .reel-item:nth-child(even) {
+            background: linear-gradient(145deg, #4ecdc4, #44a08d);
+        }
+        
+        .reel-item:nth-child(3n) {
+            background: linear-gradient(145deg, #45b7d1, #3498db);
+        }
+        
+        .controls {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .spin-button {
+            background: 
+                radial-gradient(ellipse at center top, #ffed4e 0%, #ffd700 50%, #cc9900 100%),
+                linear-gradient(145deg, #ffd700, #ffed4e);
+            color: #1a1a1a;
+            border: 3px solid #cc9900;
+            padding: 25px 60px;
+            font-size: 1.6rem;
+            font-weight: 900;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 
+                0 15px 30px rgba(255, 215, 0, 0.4),
+                inset 0 2px 4px rgba(255,255,255,0.3),
+                inset 0 -2px 4px rgba(0,0,0,0.2),
+                0 0 20px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .spin-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .spin-button:hover::before {
+            left: 100%;
+        }
+        
+        .spin-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(145deg, #ffed4e, #ffd700);
+        }
+        
+        .spin-button:active {
+            transform: translateY(0);
+        }
+        
+        .spin-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-display {
+            background: linear-gradient(145deg, #2c2c54, #40407a);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #ffd700;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .result-title {
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .result-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #fff;
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .spinning {
+            animation: spin-glow 0.1s linear infinite;
+        }
+        
+        @keyframes spin-glow {
+            0% { box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.3); }
+            50% { box-shadow: inset 0 0 30px rgba(255, 215, 0, 0.6); }
+            100% { box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.3); }
+        }
+        
+        @media (max-width: 768px) {
+            .casino-container {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            .casino-title {
+                font-size: 2rem;
+            }
+            
+            .slot-machine {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .slot-reel {
+                min-width: auto;
+            }
+            
+            .spin-button {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="casino-container">
+        <h1 class="casino-title">🎰 KI-IMPULSRAD CASINO 🎰</h1>
+        <p class="casino-subtitle">Drei Ebenen für wirksame Lerninspiration</p>
+        
+        <div class="slot-machine">
+            <div class="slot-reel">
+                <h3 class="reel-title">Lernziel-Fokus</h3>
+                <div class="reel-window">
+                    <div class="reel-items" id="reel1">
+                        <div class="reel-item">Selbstreflexion fördern</div>
+                        <div class="reel-item">Kreativität anregen</div>
+                        <div class="reel-item">Inhalte personalisieren</div>
+                        <div class="reel-item">Transfer sichern</div>
+                        <div class="reel-item">Lernprozess unterstützen</div>
+                        <div class="reel-item">Kompetenzen erwerben</div>
+                        <div class="reel-item">Lernziele finden/schärfen</div>
+                        <div class="reel-item">Lernhürden überwinden/Motivation steigern</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slot-reel">
+                <h3 class="reel-title">KI als ...</h3>
+                <div class="reel-window">
+                    <div class="reel-items" id="reel2">
+                        <div class="reel-item">Reflexionspartner (z.B. Retrospektiven)</div>
+                        <div class="reel-item">Ideen-Generator (z.B. neue Perspektiven)</div>
+                        <div class="reel-item">Anwendungshelfer (z.B. Schritt-für-Schritt)</div>
+                        <div class="reel-item">Feedbackgeber (z.B. Qualitätsprüfung)</div>
+                        <div class="reel-item">Gesprächspartner (z.B. Rollenspiel/Dialog)</div>
+                        <div class="reel-item">Hilfe zur Informationsaufbereitung (z.B. Skizze, Mindmap)</div>
+                        <div class="reel-item">Transfercoach (z.B. Simulation)</div>
+                        <div class="reel-item">Strukturgeber (z.B. Sortieren und Priorisieren von Lernnuggets)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slot-reel">
+                <h3 class="reel-title">Nächster Schritt</h3>
+                <div class="reel-window">
+                    <div class="reel-items" id="reel3">
+                        <div class="reel-item">Lass Dir dazu 3 ungewöhnliche Blickwinkel erstellen</div>
+                        <div class="reel-item">Tausche Dich mit einem Kollegen aus, wie man KI dafür nutzen könnte</div>
+                        <div class="reel-item">Probiere ein neues KI-Tool aus</div>
+                        <div class="reel-item">KI als Lerncoach – lass Dir drei klärende Fragen dazu stellen</div>
+                        <div class="reel-item">Befrage die KI: Was wäre dazu ein guter Einstieg heute in 10 Minuten?</div>
+                        <div class="reel-item">Integriere KI in eine der wiederkehrenden Lernmomente zur Prozessverbesserung</div>
+                        <div class="reel-item">Teile Deine KI-Erkenntnisse mit anderen und gewinne neue Perspektiven</div>
+                        <div class="reel-item">Lass Dir von einer KI erklären, wie sie Dir dabei helfen kann</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="spin-button" onclick="spinReels()">🎰 SPIN & INSPIRE 🎰</button>
+        </div>
+        
+
+    </div>
+
+    <script>
+        const reel1Items = [
+            "Selbstreflexion fördern",
+            "Kreativität anregen", 
+            "Inhalte personalisieren",
+            "Transfer sichern",
+            "Lernprozess unterstützen",
+            "Kompetenzen erwerben",
+            "Lernziele finden/schärfen",
+            "Lernhürden überwinden/Motivation steigern"
+        ];
+        
+        const reel2Items = [
+            "Reflexionspartner (z.B. Retrospektiven)",
+            "Ideen-Generator (z.B. neue Perspektiven)",
+            "Anwendungshelfer (z.B. Schritt-für-Schritt)",
+            "Feedbackgeber (z.B. Qualitätsprüfung)",
+            "Gesprächspartner (z.B. Rollenspiel/Dialog)",
+            "Hilfe zur Informationsaufbereitung (z.B. Skizze, Mindmap)",
+            "Transfercoach (z.B. Simulation)",
+            "Strukturgeber (z.B. Sortieren und Priorisieren von Lernnuggets)"
+        ];
+        
+        const reel3Items = [
+            "Lass Dir dazu 3 ungewöhnliche Blickwinkel erstellen",
+            "Tausche Dich mit einem Kollegen aus, wie man KI dafür nutzen könnte",
+            "Probiere ein neues KI-Tool aus",
+            "KI als Lerncoach – lass Dir drei klärende Fragen dazu stellen",
+            "Befrage die KI: Was wäre dazu ein guter Einstieg heute in 10 Minuten?",
+            "Integriere KI in eine der wiederkehrenden Lernmomente zur Prozessverbesserung",
+            "Teile Deine KI-Erkenntnisse mit anderen und gewinne neue Perspektiven",
+            "Lass Dir von einer KI erklären, wie sie Dir dabei helfen kann"
+        ];
+        
+        let isSpinning = false;
+        
+        function spinReels() {
+            if (isSpinning) return;
+            
+            isSpinning = true;
+            const button = document.querySelector('.spin-button');
+            button.disabled = true;
+            button.textContent = '🎰 SPINNING... 🎰';
+            
+            // Add spinning effect to reel windows
+            document.querySelectorAll('.reel-window').forEach(window => {
+                window.classList.add('spinning');
+            });
+            
+            // Spin each reel with different durations
+            spinReel('reel1', reel1Items, 2000);
+            spinReel('reel2', reel2Items, 2500);
+            spinReel('reel3', reel3Items, 3000);
+            
+            // Stop spinning after all reels stop
+            setTimeout(() => {
+                document.querySelectorAll('.reel-window').forEach(window => {
+                    window.classList.remove('spinning');
+                });
+                button.disabled = false;
+                button.textContent = '🎰 SPIN & INSPIRE 🎰';
+                isSpinning = false;
+            }, 3500);
+        }
+        
+        function spinReel(reelId, items, duration) {
+            const reel = document.getElementById(reelId);
+            const itemHeight = 200;
+            let currentPosition = 0;
+            
+            const spinInterval = setInterval(() => {
+                currentPosition -= itemHeight;
+                if (currentPosition <= -itemHeight * items.length) {
+                    currentPosition = 0;
+                }
+                reel.style.transform = `translateY(${currentPosition}px)`;
+            }, 100);
+            
+            setTimeout(() => {
+                clearInterval(spinInterval);
+                // Land on random position
+                const finalIndex = Math.floor(Math.random() * items.length);
+                const finalPosition = -finalIndex * itemHeight;
+                reel.style.transform = `translateY(${finalPosition}px)`;
+            }, duration);
+        }
+        
+
+        
+        // Initialize with random positions
+        document.addEventListener('DOMContentLoaded', () => {
+            ['reel1', 'reel2', 'reel3'].forEach(reelId => {
+                const reel = document.getElementById(reelId);
+                const randomIndex = Math.floor(Math.random() * 8);
+                reel.style.transform = `translateY(${-randomIndex * 200}px)`;
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'982954fae27bf807',t:'MTc1ODQ1NTI5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
